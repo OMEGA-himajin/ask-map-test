@@ -1,101 +1,101 @@
-# Feature Specification: School Festival Floor Map Navigation System
+# 機能仕様書: 文化祭校内フロアマップナビゲーションシステム
 
-**Feature Branch**: `001-next-js-typescript`  
-**Created**: September 10, 2025  
-**Status**: Draft  
-**Input**: User description: "校内フロアマップシステム - 文化祭来場者向けの教室案内システム。教室検索、経路表示、フロアマップ表示機能を含む。Next.js/TypeScriptベース。"
+**フィーチャーブランチ**: `001-next-js-typescript`  
+**作成日**: 2025年9月10日  
+**ステータス**: ドラフト  
+**入力**: ユーザー説明: "校内フロアマップシステム - 文化祭来場者向けの教室案内システム。教室検索、経路表示、フロアマップ表示機能を含む。Next.js/TypeScriptベース。"
 
-## Background and Purpose
+## 背景と目的
 
-### Background
-First-time visitors to the school festival face difficulty finding their target classrooms within the campus building.
+### 背景
+文化祭に初めて訪れる来場者は、校内で目的の教室を見つけることが困難です。
 
-### Purpose
-To create a school floor map navigation system that helps visitors smoothly locate classrooms and navigate the campus during the festival.
+### 目的
+来場者が文化祭期間中にスムーズに教室を見つけ、校内をナビゲートできるようにする校内フロアマップナビゲーションシステムを作成することです。
 
-## Stakeholders
-- **Current students**
-- **Parents of current students**  
-- **Prospective middle school students (school tour visitors)**
-- **Parents of prospective students**
-
----
-
-## User Scenarios & Testing *(mandatory)*
-
-### Primary User Story
-A visitor arrives at the school festival with a program showing that a specific event is happening in "機械加工実習室" (Mechanical Processing Lab). They access the floor map system on their mobile device, search for the room by name, view their current location on the map, and follow the displayed route to reach the destination.
-
-### Acceptance Scenarios
-1. **Given** a visitor has the room number "N103", **When** they enter it in the search field, **Then** the system displays the room location on the floor map and highlights the route from their current position
-2. **Given** a visitor searches for "1年1組" (Class 1-1), **When** the search is performed, **Then** the system shows the classroom location and provides navigation directions
-3. **Given** a visitor is on the 1st floor and needs to reach a 3rd floor classroom, **When** route calculation is performed, **Then** the system shows the path including elevator/stair locations and floor transitions
-4. **Given** a visitor wants to explore different floors, **When** they use floor switching controls, **Then** the map updates to show the selected floor layout with room labels
-5. **Given** an accessibility-requiring visitor needs navigation, **When** they search for a route, **Then** the system provides elevator-only paths avoiding stairs
-
-### Edge Cases
-- What happens when a search term matches multiple rooms (e.g., multiple "準備室" preparation rooms)?
-- How does the system handle searches for non-existent room numbers or names?
-- What occurs when the user's current location cannot be determined?
-- How does the system behave when the destination is on a different floor than the starting point?
-
-## Requirements *(mandatory)*
-
-### Functional Requirements
-- **FR-001**: System MUST allow users to search for classrooms by room number (e.g., "N103")
-- **FR-002**: System MUST allow users to search for classrooms by room name (e.g., "機械加工実習室", "1年1組")
-- **FR-003**: System MUST display the current user location on the floor map
-- **FR-004**: System MUST calculate and display the route from current location to selected destination
-- **FR-005**: System MUST display floor maps using tile-based visualization with defined tile types (0=corridor, 1=wall/room, 2=room entrance, 3=elevator/stairs)
-- **FR-006**: System MUST provide floor switching functionality to navigate between different building levels
-- **FR-007**: System MUST support up to 3000 concurrent users during peak festival times
-- **FR-008**: System MUST provide room boundary definitions and elevator/stair locations via coordinate data
-- **FR-009**: System MUST allow users to search for events by event name [NEEDS CLARIFICATION: event data source and structure not specified]
-- **FR-010**: System MUST display event information when users tap on classroom locations [NEEDS CLARIFICATION: event database schema and content requirements not specified]
-- **FR-011**: System MUST provide accessibility-compliant routing using elevators only (avoiding stairs) when requested
-- **FR-012**: System MUST display user orientation/direction relative to current position [NEEDS CLARIFICATION: method for determining user orientation not specified]
-
-*Performance and Reliability Requirements:*
-- **FR-013**: System MUST maintain stable operation during high-traffic periods
-- **FR-014**: System MUST implement appropriate error handling and recovery mechanisms
-
-### Key Entities *(include if feature involves data)*
-- **Classroom**: Represents a physical room with attributes including room number, room name, floor level, coordinates, and entrance locations
-- **Floor Map**: Represents a building level with tile-based layout data, room boundaries, corridor paths, and navigation points
-- **Route**: Represents a calculated path between two points, including waypoints, floor transitions, and accessibility options
-- **Event**: Represents festival activities with attributes including event name, location, time schedule, and description [NEEDS CLARIFICATION: complete event data structure not specified]
-- **Navigation Point**: Represents elevators, stairs, and other transition points between floors with coordinate positions and accessibility properties
-- **User Location**: Represents current visitor position with floor level and coordinates [NEEDS CLARIFICATION: location determination method not specified]
+## ステークホルダー
+- **在校生**
+- **在校生の保護者**  
+- **学校見学に来た中学生**
+- **中学生の保護者**
 
 ---
 
-## Review & Acceptance Checklist
-*GATE: Automated checks run during main() execution*
+## ユーザーシナリオ＆テスト *(必須)*
 
-### Content Quality
-- [ ] No implementation details (languages, frameworks, APIs)
-- [ ] Focused on user value and business needs
-- [ ] Written for non-technical stakeholders
-- [ ] All mandatory sections completed
+### 主要ユーザーストーリー
+来場者が文化祭のプログラムを見て、特定のイベントが「機械加工実習室」で開催されていることを知ります。モバイルデバイスでフロアマップシステムにアクセスし、部屋名で検索し、マップ上で現在位置を確認し、表示されたルートに従って目的地に到達します。
 
-### Requirement Completeness
-- [ ] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous  
-- [ ] Success criteria are measurable
-- [ ] Scope is clearly bounded
-- [ ] Dependencies and assumptions identified
+### 受入れシナリオ
+1. **前提条件** 来場者が教室番号「N103」を持っている、**実行** 検索フィールドに入力する、**期待結果** システムがフロアマップ上に教室位置を表示し、現在位置からのルートをハイライト表示する
+2. **前提条件** 来場者が「1年1組」を検索する、**実行** 検索を実行する、**期待結果** システムが教室位置を表示し、ナビゲーション案内を提供する
+3. **前提条件** 来場者が1階にいて3階の教室に行く必要がある、**実行** ルート計算を実行する、**期待結果** システムがエレベーター/階段の位置とフロア移動を含むパスを表示する
+4. **前提条件** 来場者が異なるフロアを探索したい、**実行** フロア切り替えコントロールを使用する、**期待結果** マップが選択されたフロアのレイアウトと部屋ラベルを表示するよう更新される
+5. **前提条件** アクセシビリティが必要な来場者がナビゲーションを求める、**実行** ルート検索を行う、**期待結果** システムが階段を避けてエレベーターのみを使用するパスを提供する
+
+### エッジケース
+- 検索用語が複数の部屋にマッチする場合はどうなるか（例：複数の「準備室」）？
+- 存在しない教室番号や名前を検索した場合、システムはどう処理するか？
+- ユーザーの現在位置が特定できない場合はどうなるか？
+- 目的地が開始地点と異なるフロアにある場合、システムはどう動作するか？
+
+## 要件 *(必須)*
+
+### 機能要件
+- **FR-001**: システムは教室番号による教室検索機能を提供する必要がある（例：「N103」）
+- **FR-002**: システムは教室名による教室検索機能を提供する必要がある（例：「機械加工実習室」、「1年1組」）
+- **FR-003**: システムはフロアマップ上にユーザーの現在位置を表示する必要がある
+- **FR-004**: システムは現在位置から選択された目的地までのルートを計算・表示する必要がある
+- **FR-005**: システムは定義されたタイルタイプ（0=通路、1=壁/教室、2=教室入口、3=エレベーター/階段）を使用してタイルベースの可視化でフロアマップを表示する必要がある
+- **FR-006**: システムは建物の異なる階層間をナビゲートするためのフロア切り替え機能を提供する必要がある
+- **FR-007**: システムは文化祭のピーク時に最大3000人の同時ユーザーをサポートする必要がある
+- **FR-008**: システムは座標データを介して部屋の境界定義とエレベーター/階段の位置を提供する必要がある
+- **FR-009**: システムはイベント名によるイベント検索機能を提供する必要がある [要明確化: イベントデータソースと構造が未指定]
+- **FR-010**: システムはユーザーが教室位置をタップした際にイベント情報を表示する必要がある [要明確化: イベントデータベーススキーマとコンテンツ要件が未指定]
+- **FR-011**: システムは要求された場合、階段を避けてエレベーターのみを使用するアクセシビリティ対応ルーティングを提供する必要がある
+- **FR-012**: システムは現在位置に対するユーザーの向き/方向を表示する必要がある [要明確化: ユーザーの向きを決定する方法が未指定]
+
+*パフォーマンス・信頼性要件:*
+- **FR-013**: システムは高トラフィック期間中も安定動作を維持する必要がある
+- **FR-014**: システムは適切なエラーハンドリングと回復メカニズムを実装する必要がある
+
+### 主要エンティティ *(データが関与する場合に含める)*
+- **教室**: 教室番号、教室名、階層、座標、入口位置などの属性を持つ物理的な部屋を表す
+- **フロアマップ**: タイルベースのレイアウトデータ、部屋の境界、通路パス、ナビゲーションポイントを持つ建物の階層を表す
+- **ルート**: ウェイポイント、フロア間移動、アクセシビリティオプションを含む、2点間の計算されたパスを表す
+- **イベント**: イベント名、場所、時間スケジュール、説明などの属性を持つ文化祭活動を表す [要明確化: 完全なイベントデータ構造が未指定]
+- **ナビゲーションポイント**: 座標位置とアクセシビリティプロパティを持つエレベーター、階段、その他のフロア間移動ポイントを表す
+- **ユーザー位置**: 階層と座標を持つ現在の来場者位置を表す [要明確化: 位置特定方法が未指定]
 
 ---
 
-## Execution Status
-*Updated by main() during processing*
+## レビュー・受入れチェックリスト
+*ゲート: main()実行中に実行される自動チェック*
 
-- [ ] User description parsed
-- [ ] Key concepts extracted
-- [ ] Ambiguities marked
-- [ ] User scenarios defined
-- [ ] Requirements generated
-- [ ] Entities identified
-- [ ] Review checklist passed
+### コンテンツ品質
+- [ ] 実装詳細なし（言語、フレームワーク、API）
+- [ ] ユーザー価値とビジネスニーズに焦点
+- [ ] 非技術系ステークホルダー向けに記述
+- [ ] すべての必須セクションが完了
+
+### 要件完全性
+- [ ] [要明確化]マーカーが残っていない
+- [ ] 要件がテスト可能で曖昧でない  
+- [ ] 成功基準が測定可能
+- [ ] スコープが明確に境界付けられている
+- [ ] 依存関係と前提条件が特定されている
+
+---
+
+## 実行ステータス
+*main()処理中に更新*
+
+- [ ] ユーザー説明が解析済み
+- [ ] 主要概念が抽出済み
+- [ ] 曖昧さがマーク済み
+- [ ] ユーザーシナリオが定義済み
+- [ ] 要件が生成済み
+- [ ] エンティティが特定済み
+- [ ] レビューチェックリストが通過済み
 
 ---
