@@ -1,0 +1,5 @@
+[
+  { "id": "elevator-1", "type": "elevator", "position": { "x": 50, "y": 40 }, "accessible": true },
+  { "id": "stairs-1", "type": "stairs", "position": { "x": 60, "y": 50 }, "accessible": false },
+  { "id": "elevator-2", "type": "elevator", "position": { "x": 70, "y": 60 }, "accessible": true }
+]

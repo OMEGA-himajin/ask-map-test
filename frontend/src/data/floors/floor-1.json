@@ -1,0 +1,20 @@
+{
+  "floor": 1,
+  "width": 100,
+  "height": 80,
+  "tiles": [[0,1,1,2,0], [0,0,1,1,0]],
+  "boundaries": [
+    {
+      "classroomId": "N101",
+      "corners": [{"x": 10, "y": 20}, {"x": 15, "y": 25}]
+    }
+  ],
+  "navigationPoints": [
+    {
+      "id": "elevator-1",
+      "type": "elevator",
+      "position": {"x": 50, "y": 40},
+      "accessible": true
+    }
+  ]
+}

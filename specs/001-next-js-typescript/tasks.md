@@ -86,11 +86,11 @@
  [x] T039 GET /api/events エンドポイント `src/pages/api/events.ts` 内
 
 ## フェーズ 3.7: テストデータと設定
-- [ ] T040 [P] floor-1.json テストデータ作成 `src/data/floors/floor-1.json` 内
-- [ ] T041 [P] floor-2.json テストデータ作成 `src/data/floors/floor-2.json` 内
-- [ ] T042 [P] floor-3.json テストデータ作成 `src/data/floors/floor-3.json` 内
-- [ ] T043 [P] classrooms.json テストデータ作成 `src/data/classrooms/classrooms.json` 内
-- [ ] T044 [P] navigation-points.json 作成 `src/data/navigation/navigation-points.json` 内
+[x] T040 [P] floor-1.json テストデータ作成 `src/data/floors/floor-1.json` 内
+[x] T041 [P] floor-2.json テストデータ作成 `src/data/floors/floor-2.json` 内
+[x] T042 [P] floor-3.json テストデータ作成 `src/data/floors/floor-3.json` 内
+[x] T043 [P] classrooms.json テストデータ作成 `src/data/classrooms/classrooms.json` 内
+[x] T044 [P] navigation-points.json 作成 `src/data/navigation/navigation-points.json` 内
 
 ## フェーズ 3.8: 統合と仕上げ
 - [ ] T045 FloorMapCanvas の API データ読み込み接続
