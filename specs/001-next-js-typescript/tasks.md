@@ -30,11 +30,11 @@
 - **ファイルパス**: 全てプロジェクトルートからの相対パス
 
 ## フェーズ 3.1: セットアップ
-- [ ] T001 TypeScript と Tailwind CSS を使用した Next.js 14 プロジェクト構造を作成
-- [ ] T002 package.json 依存関係を設定（React 18、Canvas API types、Jest、Playwright）
-- [ ] T003 [P] TypeScript/React 用の ESLint と Prettier 設定をセットアップ
-- [ ] T004 [P] React Testing Library を使用した Jest テスト環境を設定
-- [ ] T005 [P] Playwright E2E テスト設定をセットアップ
+- [x] T001 TypeScript と Tailwind CSS を使用した Next.js 14 プロジェクト構造を作成
+- [x] T002 package.json 依存関係を設定（React 18、Canvas API types、Jest、Playwright）
+- [x] T003 [P] TypeScript/React 用の ESLint と Prettier 設定をセットアップ
+- [x] T004 [P] React Testing Library を使用した Jest テスト環境を設定
+- [x] T005 [P] Playwright E2E テスト設定をセットアップ
 - [ ] T006 plan.md に従ってプロジェクトディレクトリ構造を作成（`src/components/`, `src/lib/`, `src/types/`, `src/data/`）
 
 ## フェーズ 3.2: テストファースト（TDD）⚠️ 3.3 より前に必ず完了
