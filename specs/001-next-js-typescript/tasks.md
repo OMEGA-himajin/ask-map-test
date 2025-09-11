@@ -79,11 +79,11 @@
 - [x] T034 メイン App コンポーネント統合 `src/pages/index.tsx` 内
 
 ## フェーズ 3.6: API ルート（順次実行 - 共有Next.jsルーティング）
-- [ ] T035 GET /api/floors/[floor] エンドポイント `src/pages/api/floors/[floor].ts` 内
-- [ ] T036 GET /api/classrooms/search エンドポイント `src/pages/api/classrooms/search.ts` 内
-- [ ] T037 GET /api/classrooms/[id] エンドポイント `src/pages/api/classrooms/[id].ts` 内
-- [ ] T038 POST /api/routes/calculate エンドポイント `src/pages/api/routes/calculate.ts` 内
-- [ ] T039 GET /api/events エンドポイント `src/pages/api/events.ts` 内
+ [x] T035 GET /api/floors/[floor] エンドポイント `src/pages/api/floors/[floor].ts` 内
+ [x] T036 GET /api/classrooms/search エンドポイント `src/pages/api/classrooms/search.ts` 内
+ [x] T037 GET /api/classrooms/[id] エンドポイント `src/pages/api/classrooms/[id].ts` 内
+ [x] T038 POST /api/routes/calculate エンドポイント `src/pages/api/routes/calculate.ts` 内
+ [x] T039 GET /api/events エンドポイント `src/pages/api/events.ts` 内
 
 ## フェーズ 3.7: テストデータと設定
 - [ ] T040 [P] floor-1.json テストデータ作成 `src/data/floors/floor-1.json` 内
