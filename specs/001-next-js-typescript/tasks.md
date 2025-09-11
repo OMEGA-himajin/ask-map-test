@@ -55,12 +55,12 @@
  [x] T016 [P] 経路計算の統合テスト `__tests__/integration/test-route-calculation.test.ts` 内
 
 ## フェーズ 3.3: データモデルと型定義（テスト失敗後のみ）
-- [ ] T017 [P] Classroom インターフェース `src/types/classroom.ts` 内
-- [ ] T018 [P] FloorMap インターフェース `src/types/floor-map.ts` 内
-- [ ] T019 [P] NavigationPoint インターフェース `src/types/navigation-point.ts` 内
-- [ ] T020 [P] Route インターフェース `src/types/route.ts` 内
-- [ ] T021 [P] Event インターフェース `src/types/event.ts` 内
-- [ ] T022 [P] TileType 列挙型 `src/types/tile-type.ts` 内
+ [x] T017 [P] Classroom インターフェース `src/types/classroom.ts` 内
+ [x] T018 [P] FloorMap インターフェース `src/types/floor-map.ts` 内
+ [x] T019 [P] NavigationPoint インターフェース `src/types/navigation-point.ts` 内
+ [x] T020 [P] Route インターフェース `src/types/route.ts` 内
+ [x] T021 [P] Event インターフェース `src/types/event.ts` 内
+ [x] T022 [P] TileType 列挙型 `src/types/tile-type.ts` 内
 
 ## フェーズ 3.4: コアライブラリ（map-renderer、search-engine、route-calculator）
 - [ ] T023 [P] FloorMapRenderer クラス `src/lib/map-renderer/floor-map-renderer.ts` 内
