@@ -35,7 +35,7 @@
 - [x] T003 [P] TypeScript/React 用の ESLint と Prettier 設定をセットアップ
 - [x] T004 [P] React Testing Library を使用した Jest テスト環境を設定
 - [x] T005 [P] Playwright E2E テスト設定をセットアップ
-- [ ] T006 plan.md に従ってプロジェクトディレクトリ構造を作成（`src/components/`, `src/lib/`, `src/types/`, `src/data/`）
+- [x] T006 plan.md に従ってプロジェクトディレクトリ構造を作成（`src/components/`, `src/lib/`, `src/types/`, `src/data/`）
 
 ## フェーズ 3.2: テストファースト（TDD）⚠️ 3.3 より前に必ず完了
 **重要: これらのテストは実装前に必ず書かれ、失敗する状態でなければならない**
