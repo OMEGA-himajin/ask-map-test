@@ -48,11 +48,11 @@
  [x] T011 [P] GET /api/events の契約テスト `__tests__/contracts/test-events-api.test.ts` 内
 
 ### 統合テスト（コアシナリオ）
-- [ ] T012 [P] フロアマップ表示の統合テスト `__tests__/integration/test-floor-display.test.ts` 内
-- [ ] T013 [P] フロア切り替えの統合テスト `__tests__/integration/test-floor-switching.test.ts` 内
-- [ ] T014 [P] タイル描画の統合テスト `__tests__/integration/test-tile-rendering.test.ts` 内
-- [ ] T015 [P] 教室検索の統合テスト `__tests__/integration/test-classroom-search.test.ts` 内
-- [ ] T016 [P] 経路計算の統合テスト `__tests__/integration/test-route-calculation.test.ts` 内
+ [x] T012 [P] フロアマップ表示の統合テスト `__tests__/integration/test-floor-display.test.ts` 内
+ [x] T013 [P] フロア切り替えの統合テスト `__tests__/integration/test-floor-switching.test.ts` 内
+ [x] T014 [P] タイル描画の統合テスト `__tests__/integration/test-tile-rendering.test.ts` 内
+ [x] T015 [P] 教室検索の統合テスト `__tests__/integration/test-classroom-search.test.ts` 内
+ [x] T016 [P] 経路計算の統合テスト `__tests__/integration/test-route-calculation.test.ts` 内
 
 ## フェーズ 3.3: データモデルと型定義（テスト失敗後のみ）
 - [ ] T017 [P] Classroom インターフェース `src/types/classroom.ts` 内
