@@ -63,13 +63,13 @@
  [x] T022 [P] TileType 列挙型 `src/types/tile-type.ts` 内
 
 ## フェーズ 3.4: コアライブラリ（map-renderer、search-engine、route-calculator）
-- [ ] T023 [P] FloorMapRenderer クラス `src/lib/map-renderer/floor-map-renderer.ts` 内
-- [ ] T024 [P] TileRenderer ユーティリティ `src/lib/map-renderer/tile-renderer.ts` 内
-- [ ] T025 [P] CanvasUtils ヘルパー `src/lib/map-renderer/canvas-utils.ts` 内
-- [ ] T026 [P] SearchEngine クラス `src/lib/search-engine/search-engine.ts` 内
-- [ ] T027 [P] SearchIndex ユーティリティ `src/lib/search-engine/search-index.ts` 内
-- [ ] T028 [P] RouteCalculator クラス `src/lib/route-calculator/route-calculator.ts` 内
-- [ ] T029 [P] PathFinder A*アルゴリズム `src/lib/route-calculator/path-finder.ts` 内
+ [x] T023 [P] FloorMapRenderer クラス `src/lib/map-renderer/floor-map-renderer.ts` 内
+ [x] T024 [P] TileRenderer ユーティリティ `src/lib/map-renderer/tile-renderer.ts` 内
+ [x] T025 [P] CanvasUtils ヘルパー `src/lib/map-renderer/canvas-utils.ts` 内
+ [x] T026 [P] SearchEngine クラス `src/lib/search-engine/search-engine.ts` 内
+ [x] T027 [P] SearchIndex ユーティリティ `src/lib/search-engine/search-index.ts` 内
+ [x] T028 [P] RouteCalculator クラス `src/lib/route-calculator/route-calculator.ts` 内
+ [x] T029 [P] PathFinder A*アルゴリズム `src/lib/route-calculator/path-finder.ts` 内
 
 ## フェーズ 3.5: React コンポーネント
 - [ ] T030 [P] FloorMapCanvas コンポーネント `src/components/FloorMapCanvas.tsx` 内
