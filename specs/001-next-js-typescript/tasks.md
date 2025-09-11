@@ -1,170 +1,170 @@
 # Tasks: 文化祭校内フロアマップナビゲーションシステム
 
-**Input**: Design documents from `/specs/001-next-js-typescript/`
-**Prerequisites**: plan.md ✅, research.md ✅, data-model.md ✅, contracts/ ✅, quickstart.md ✅
+**入力**: `/specs/001-next-js-typescript/` の設計ドキュメント群
+**前提条件**: plan.md ✅, research.md ✅, data-model.md ✅, contracts/ ✅, quickstart.md ✅
 
-## Execution Flow (main)
+## 実行フロー (メイン)
 ```
-1. Load plan.md from feature directory ✅
-   → Tech stack: Next.js 14, React 18, TypeScript 5.x, Tailwind CSS, Canvas API
-   → Structure: Single Next.js project (フロントエンド重視、APIルート使用)
-2. Load design documents ✅:
-   → data-model.md: Classroom, FloorMap, NavigationPoint, Route, Event entities
-   → contracts/: api-spec.md (5 endpoints)
-   → quickstart.md: Phase 1 PoC scenarios
-3. Generate tasks by category ✅:
-   → Setup: Next.js project, dependencies, TypeScript config
-   → Tests: contract tests, integration tests (TDD必須)
-   → Core: models, libraries, components, API routes
-   → Integration: Canvas rendering, search engine, route calculator
-   → Polish: unit tests, performance, E2E tests
-4. Task rules applied ✅:
-   → Different files/components = [P] parallel
-   → Same file/API route = sequential
-   → Tests MUST come before implementation
-5. Dependencies validated ✅
-```
-
-## Format: `[ID] [P?] Description`
-- **[P]**: Can run in parallel (different files, no dependencies)
-- **File paths**: All paths relative to project root
-
-## Phase 3.1: Setup
-- [ ] T001 Create Next.js 14 project structure with TypeScript and Tailwind CSS
-- [ ] T002 Configure package.json dependencies (React 18, Canvas API types, Jest, Playwright)
-- [ ] T003 [P] Setup ESLint and Prettier configuration for TypeScript/React
-- [ ] T004 [P] Configure Jest testing environment with React Testing Library
-- [ ] T005 [P] Setup Playwright E2E testing configuration
-- [ ] T006 Create project directory structure per plan.md (`src/components/`, `src/lib/`, `src/types/`, `src/data/`)
-
-## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
-**CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-
-### Contract Tests (API Endpoints)
-- [ ] T007 [P] Contract test GET /api/floors/{floor} in `__tests__/contracts/test-floors-api.test.ts`
-- [ ] T008 [P] Contract test GET /api/classrooms/search in `__tests__/contracts/test-classrooms-search.test.ts`
-- [ ] T009 [P] Contract test GET /api/classrooms/{id} in `__tests__/contracts/test-classrooms-get.test.ts`
-- [ ] T010 [P] Contract test POST /api/routes/calculate in `__tests__/contracts/test-routes-calculate.test.ts`
-- [ ] T011 [P] Contract test GET /api/events in `__tests__/contracts/test-events-api.test.ts`
-
-### Integration Tests (Core Scenarios)
-- [ ] T012 [P] Integration test floor map display in `__tests__/integration/test-floor-display.test.ts`
-- [ ] T013 [P] Integration test floor switching in `__tests__/integration/test-floor-switching.test.ts`
-- [ ] T014 [P] Integration test tile rendering in `__tests__/integration/test-tile-rendering.test.ts`
-- [ ] T015 [P] Integration test classroom search in `__tests__/integration/test-classroom-search.test.ts`
-- [ ] T016 [P] Integration test route calculation in `__tests__/integration/test-route-calculation.test.ts`
-
-## Phase 3.3: Data Models and Types (ONLY after tests are failing)
-- [ ] T017 [P] Classroom interface in `src/types/classroom.ts`
-- [ ] T018 [P] FloorMap interface in `src/types/floor-map.ts`
-- [ ] T019 [P] NavigationPoint interface in `src/types/navigation-point.ts`
-- [ ] T020 [P] Route interface in `src/types/route.ts`
-- [ ] T021 [P] Event interface in `src/types/event.ts`
-- [ ] T022 [P] TileType enum in `src/types/tile-type.ts`
-
-## Phase 3.4: Core Libraries (map-renderer, search-engine, route-calculator)
-- [ ] T023 [P] FloorMapRenderer class in `src/lib/map-renderer/floor-map-renderer.ts`
-- [ ] T024 [P] TileRenderer utility in `src/lib/map-renderer/tile-renderer.ts`
-- [ ] T025 [P] CanvasUtils helper in `src/lib/map-renderer/canvas-utils.ts`
-- [ ] T026 [P] SearchEngine class in `src/lib/search-engine/search-engine.ts`
-- [ ] T027 [P] SearchIndex utility in `src/lib/search-engine/search-index.ts`
-- [ ] T028 [P] RouteCalculator class in `src/lib/route-calculator/route-calculator.ts`
-- [ ] T029 [P] PathFinder A* algorithm in `src/lib/route-calculator/path-finder.ts`
-
-## Phase 3.5: React Components
-- [ ] T030 [P] FloorMapCanvas component in `src/components/FloorMapCanvas.tsx`
-- [ ] T031 [P] FloorSelector component in `src/components/FloorSelector.tsx`
-- [ ] T032 [P] SearchBox component in `src/components/SearchBox.tsx`
-- [ ] T033 [P] NavigationControls component in `src/components/NavigationControls.tsx`
-- [ ] T034 Main App component integration in `src/pages/index.tsx`
-
-## Phase 3.6: API Routes (Sequential - shared Next.js routing)
-- [ ] T035 GET /api/floors/[floor] endpoint in `src/pages/api/floors/[floor].ts`
-- [ ] T036 GET /api/classrooms/search endpoint in `src/pages/api/classrooms/search.ts`
-- [ ] T037 GET /api/classrooms/[id] endpoint in `src/pages/api/classrooms/[id].ts`
-- [ ] T038 POST /api/routes/calculate endpoint in `src/pages/api/routes/calculate.ts`
-- [ ] T039 GET /api/events endpoint in `src/pages/api/events.ts`
-
-## Phase 3.7: Test Data and Configuration
-- [ ] T040 [P] Create floor-1.json test data in `src/data/floors/floor-1.json`
-- [ ] T041 [P] Create floor-2.json test data in `src/data/floors/floor-2.json`
-- [ ] T042 [P] Create floor-3.json test data in `src/data/floors/floor-3.json`
-- [ ] T043 [P] Create classrooms.json test data in `src/data/classrooms/classrooms.json`
-- [ ] T044 [P] Create navigation-points.json in `src/data/navigation/navigation-points.json`
-
-## Phase 3.8: Integration and Polish
-- [ ] T045 Connect FloorMapCanvas to API data loading
-- [ ] T046 Implement Canvas performance optimizations (offscreen rendering, memoization)
-- [ ] T047 Add error handling and loading states
-- [ ] T048 Implement responsive design and mobile touch handling
-- [ ] T049 [P] Unit tests for SearchEngine in `__tests__/unit/test-search-engine.test.ts`
-- [ ] T050 [P] Unit tests for RouteCalculator in `__tests__/unit/test-route-calculator.test.ts`
-- [ ] T051 [P] Unit tests for FloorMapRenderer in `__tests__/unit/test-floor-map-renderer.test.ts`
-- [ ] T052 Performance tests (フロア切り替え <500ms, 初期ロード <3秒)
-- [ ] T053 [P] E2E tests with Playwright in `__tests__/e2e/test-floor-navigation.spec.ts`
-- [ ] T054 [P] Update README.md with setup and usage instructions
-
-## Dependencies
-**Critical Dependencies (Must Respect Order)**:
-- Setup (T001-T006) before everything
-- Tests (T007-T016) MUST fail before implementation (T017+)
-- Data Models (T017-T022) before Libraries (T023-T029)
-- Libraries (T023-T029) before Components (T030-T034)
-- Components (T030-T034) before API Routes (T035-T039)
-- Test Data (T040-T044) can run parallel with models
-- Integration (T045-T048) after all core implementation
-- Polish (T049-T054) after integration
-
-**Parallel Groups (Can Run Simultaneously)**:
-```
-Group 1 (Setup): T003, T004, T005 (different config files)
-Group 2 (Contract Tests): T007-T011 (different test files)
-Group 3 (Integration Tests): T012-T016 (different test files)
-Group 4 (Data Models): T017-T022 (different type files)
-Group 5 (Libraries): T023-T029 (different lib modules)
-Group 6 (Components): T030-T033 (different component files)
-Group 7 (Test Data): T040-T044 (different JSON files)
-Group 8 (Unit Tests): T049-T051 (different test files)
-Group 9 (Final Polish): T053, T054 (E2E + docs)
+1. フィーチャーディレクトリからplan.mdを読み込み ✅
+   → 技術スタック: Next.js 14, React 18, TypeScript 5.x, Tailwind CSS, Canvas API
+   → 構成: 単一Next.jsプロジェクト（フロントエンド重視、APIルート使用）
+2. 設計ドキュメントを読み込み ✅:
+   → data-model.md: Classroom, FloorMap, NavigationPoint, Route, Event エンティティ
+   → contracts/: api-spec.md (5つのエンドポイント)
+   → quickstart.md: フェーズ1 PoC シナリオ
+3. カテゴリ別にタスク生成 ✅:
+   → セットアップ: Next.jsプロジェクト、依存関係、TypeScript設定
+   → テスト: 契約テスト、統合テスト (TDD必須)
+   → コア: モデル、ライブラリ、コンポーネント、APIルート
+   → 統合: Canvas描画、検索エンジン、経路計算機
+   → 仕上げ: 単体テスト、パフォーマンス、E2Eテスト
+4. タスクルール適用 ✅:
+   → 異なるファイル/コンポーネント = [P] 並列実行
+   → 同一ファイル/APIルート = 順次実行
+   → テストは実装前に必須
+5. 依存関係検証 ✅
 ```
 
-## Parallel Example
+## 形式: `[ID] [P?] 説明`
+- **[P]**: 並列実行可能（異なるファイル、依存関係なし）
+- **ファイルパス**: 全てプロジェクトルートからの相対パス
+
+## フェーズ 3.1: セットアップ
+- [ ] T001 TypeScript と Tailwind CSS を使用した Next.js 14 プロジェクト構造を作成
+- [ ] T002 package.json 依存関係を設定（React 18、Canvas API types、Jest、Playwright）
+- [ ] T003 [P] TypeScript/React 用の ESLint と Prettier 設定をセットアップ
+- [ ] T004 [P] React Testing Library を使用した Jest テスト環境を設定
+- [ ] T005 [P] Playwright E2E テスト設定をセットアップ
+- [ ] T006 plan.md に従ってプロジェクトディレクトリ構造を作成（`src/components/`, `src/lib/`, `src/types/`, `src/data/`）
+
+## フェーズ 3.2: テストファースト（TDD）⚠️ 3.3 より前に必ず完了
+**重要: これらのテストは実装前に必ず書かれ、失敗する状態でなければならない**
+
+### 契約テスト（APIエンドポイント）
+- [ ] T007 [P] GET /api/floors/{floor} の契約テスト `__tests__/contracts/test-floors-api.test.ts` 内
+- [ ] T008 [P] GET /api/classrooms/search の契約テスト `__tests__/contracts/test-classrooms-search.test.ts` 内
+- [ ] T009 [P] GET /api/classrooms/{id} の契約テスト `__tests__/contracts/test-classrooms-get.test.ts` 内
+- [ ] T010 [P] POST /api/routes/calculate の契約テスト `__tests__/contracts/test-routes-calculate.test.ts` 内
+- [ ] T011 [P] GET /api/events の契約テスト `__tests__/contracts/test-events-api.test.ts` 内
+
+### 統合テスト（コアシナリオ）
+- [ ] T012 [P] フロアマップ表示の統合テスト `__tests__/integration/test-floor-display.test.ts` 内
+- [ ] T013 [P] フロア切り替えの統合テスト `__tests__/integration/test-floor-switching.test.ts` 内
+- [ ] T014 [P] タイル描画の統合テスト `__tests__/integration/test-tile-rendering.test.ts` 内
+- [ ] T015 [P] 教室検索の統合テスト `__tests__/integration/test-classroom-search.test.ts` 内
+- [ ] T016 [P] 経路計算の統合テスト `__tests__/integration/test-route-calculation.test.ts` 内
+
+## フェーズ 3.3: データモデルと型定義（テスト失敗後のみ）
+- [ ] T017 [P] Classroom インターフェース `src/types/classroom.ts` 内
+- [ ] T018 [P] FloorMap インターフェース `src/types/floor-map.ts` 内
+- [ ] T019 [P] NavigationPoint インターフェース `src/types/navigation-point.ts` 内
+- [ ] T020 [P] Route インターフェース `src/types/route.ts` 内
+- [ ] T021 [P] Event インターフェース `src/types/event.ts` 内
+- [ ] T022 [P] TileType 列挙型 `src/types/tile-type.ts` 内
+
+## フェーズ 3.4: コアライブラリ（map-renderer、search-engine、route-calculator）
+- [ ] T023 [P] FloorMapRenderer クラス `src/lib/map-renderer/floor-map-renderer.ts` 内
+- [ ] T024 [P] TileRenderer ユーティリティ `src/lib/map-renderer/tile-renderer.ts` 内
+- [ ] T025 [P] CanvasUtils ヘルパー `src/lib/map-renderer/canvas-utils.ts` 内
+- [ ] T026 [P] SearchEngine クラス `src/lib/search-engine/search-engine.ts` 内
+- [ ] T027 [P] SearchIndex ユーティリティ `src/lib/search-engine/search-index.ts` 内
+- [ ] T028 [P] RouteCalculator クラス `src/lib/route-calculator/route-calculator.ts` 内
+- [ ] T029 [P] PathFinder A*アルゴリズム `src/lib/route-calculator/path-finder.ts` 内
+
+## フェーズ 3.5: React コンポーネント
+- [ ] T030 [P] FloorMapCanvas コンポーネント `src/components/FloorMapCanvas.tsx` 内
+- [ ] T031 [P] FloorSelector コンポーネント `src/components/FloorSelector.tsx` 内
+- [ ] T032 [P] SearchBox コンポーネント `src/components/SearchBox.tsx` 内
+- [ ] T033 [P] NavigationControls コンポーネント `src/components/NavigationControls.tsx` 内
+- [ ] T034 メイン App コンポーネント統合 `src/pages/index.tsx` 内
+
+## フェーズ 3.6: API ルート（順次実行 - 共有Next.jsルーティング）
+- [ ] T035 GET /api/floors/[floor] エンドポイント `src/pages/api/floors/[floor].ts` 内
+- [ ] T036 GET /api/classrooms/search エンドポイント `src/pages/api/classrooms/search.ts` 内
+- [ ] T037 GET /api/classrooms/[id] エンドポイント `src/pages/api/classrooms/[id].ts` 内
+- [ ] T038 POST /api/routes/calculate エンドポイント `src/pages/api/routes/calculate.ts` 内
+- [ ] T039 GET /api/events エンドポイント `src/pages/api/events.ts` 内
+
+## フェーズ 3.7: テストデータと設定
+- [ ] T040 [P] floor-1.json テストデータ作成 `src/data/floors/floor-1.json` 内
+- [ ] T041 [P] floor-2.json テストデータ作成 `src/data/floors/floor-2.json` 内
+- [ ] T042 [P] floor-3.json テストデータ作成 `src/data/floors/floor-3.json` 内
+- [ ] T043 [P] classrooms.json テストデータ作成 `src/data/classrooms/classrooms.json` 内
+- [ ] T044 [P] navigation-points.json 作成 `src/data/navigation/navigation-points.json` 内
+
+## フェーズ 3.8: 統合と仕上げ
+- [ ] T045 FloorMapCanvas の API データ読み込み接続
+- [ ] T046 Canvas パフォーマンス最適化実装（オフスクリーン描画、メモ化）
+- [ ] T047 エラーハンドリングとローディング状態の追加
+- [ ] T048 レスポンシブデザインとモバイルタッチハンドリング実装
+- [ ] T049 [P] SearchEngine 単体テスト `__tests__/unit/test-search-engine.test.ts` 内
+- [ ] T050 [P] RouteCalculator 単体テスト `__tests__/unit/test-route-calculator.test.ts` 内
+- [ ] T051 [P] FloorMapRenderer 単体テスト `__tests__/unit/test-floor-map-renderer.test.ts` 内
+- [ ] T052 パフォーマンステスト（フロア切り替え <500ms、初期ロード <3秒）
+- [ ] T053 [P] Playwright E2E テスト `__tests__/e2e/test-floor-navigation.spec.ts` 内
+- [ ] T054 [P] セットアップと使用方法で README.md を更新
+
+## 依存関係
+**重要な依存関係（順序必須）**:
+- セットアップ（T001-T006）全ての前に
+- テスト（T007-T016）実装前に必ず失敗状態（T017+）
+- データモデル（T017-T022）ライブラリ前に（T023-T029）
+- ライブラリ（T023-T029）コンポーネント前に（T030-T034）
+- コンポーネント（T030-T034）APIルート前に（T035-T039）
+- テストデータ（T040-T044）モデルと並列実行可能
+- 統合（T045-T048）全コア実装後
+- 仕上げ（T049-T054）統合後
+
+**並列グループ（同時実行可能）**:
+```
+グループ 1（セットアップ）: T003, T004, T005（異なる設定ファイル）
+グループ 2（契約テスト）: T007-T011（異なるテストファイル）
+グループ 3（統合テスト）: T012-T016（異なるテストファイル）
+グループ 4（データモデル）: T017-T022（異なる型ファイル）
+グループ 5（ライブラリ）: T023-T029（異なるlibモジュール）
+グループ 6（コンポーネント）: T030-T033（異なるコンポーネントファイル）
+グループ 7（テストデータ）: T040-T044（異なるJSONファイル）
+グループ 8（単体テスト）: T049-T051（異なるテストファイル）
+グループ 9（最終仕上げ）: T053, T054（E2E + ドキュメント）
+```
+
+## 並列実行例
 ```bash
-# Phase 3.2 Contract Tests (all can run together):
-Task: "Contract test GET /api/floors/{floor} in __tests__/contracts/test-floors-api.test.ts"
-Task: "Contract test GET /api/classrooms/search in __tests__/contracts/test-classrooms-search.test.ts"
-Task: "Contract test GET /api/classrooms/{id} in __tests__/contracts/test-classrooms-get.test.ts"
-Task: "Contract test POST /api/routes/calculate in __tests__/contracts/test-routes-calculate.test.ts"
-Task: "Contract test GET /api/events in __tests__/contracts/test-events-api.test.ts"
+# フェーズ 3.2 契約テスト（全て同時実行可能）:
+タスク: "GET /api/floors/{floor} の契約テスト __tests__/contracts/test-floors-api.test.ts 内"
+タスク: "GET /api/classrooms/search の契約テスト __tests__/contracts/test-classrooms-search.test.ts 内"
+タスク: "GET /api/classrooms/{id} の契約テスト __tests__/contracts/test-classrooms-get.test.ts 内"
+タスク: "POST /api/routes/calculate の契約テスト __tests__/contracts/test-routes-calculate.test.ts 内"
+タスク: "GET /api/events の契約テスト __tests__/contracts/test-events-api.test.ts 内"
 
-# Phase 3.4 Libraries (all independent modules):
-Task: "FloorMapRenderer class in src/lib/map-renderer/floor-map-renderer.ts"
-Task: "TileRenderer utility in src/lib/map-renderer/tile-renderer.ts"
-Task: "SearchEngine class in src/lib/search-engine/search-engine.ts"
-Task: "RouteCalculator class in src/lib/route-calculator/route-calculator.ts"
+# フェーズ 3.4 ライブラリ（全て独立したモジュール）:
+タスク: "FloorMapRenderer クラス src/lib/map-renderer/floor-map-renderer.ts 内"
+タスク: "TileRenderer ユーティリティ src/lib/map-renderer/tile-renderer.ts 内"
+タスク: "SearchEngine クラス src/lib/search-engine/search-engine.ts 内"
+タスク: "RouteCalculator クラス src/lib/route-calculator/route-calculator.ts 内"
 ```
 
-## Notes
-- **TDD Enforcement**: All tests (T007-T016) MUST be failing before any implementation begins
-- **[P] tasks**: Different files, no shared dependencies, can run in parallel
-- **Sequential tasks**: API routes share Next.js routing, components may share state
-- **Phase 1 PoC Focus**: T001-T034 cover フロア表示 and フロア切り替え requirements
-- **Constitutional Compliance**: Tests-first, library-based architecture, simple patterns
+## 注意事項
+- **TDD強制**: 全テスト（T007-T016）は実装開始前に必ず失敗状態でなければならない
+- **[P] タスク**: 異なるファイル、共有依存関係なし、並列実行可能
+- **順次タスク**: APIルートはNext.jsルーティングを共有、コンポーネントは状態を共有する可能性
+- **フェーズ1 PoC重点**: T001-T034でフロア表示とフロア切り替え要件をカバー
+- **憲法遵守**: テストファースト、ライブラリベースアーキテクチャ、シンプルパターン
 
-## Task Generation Rules Applied
-1. **From Contracts (api-spec.md)**: Each endpoint → contract test (T007-T011) + implementation (T035-T039)
-2. **From Data Model**: Each entity → interface (T017-T022) + related library code
-3. **From Quickstart Scenarios**: Floor display → integration tests (T012-T016)
-4. **TDD Ordering**: All tests before any implementation
-5. **Library Architecture**: Independent lib modules (map-renderer, search-engine, route-calculator)
-6. **Dependencies**: Types → Libraries → Components → API Routes → Integration
+## 適用されたタスク生成ルール
+1. **契約から（api-spec.md）**: 各エンドポイント → 契約テスト（T007-T011）+ 実装（T035-T039）
+2. **データモデルから**: 各エンティティ → インターフェース（T017-T022）+ 関連ライブラリコード
+3. **クイックスタートシナリオから**: フロア表示 → 統合テスト（T012-T016）
+4. **TDD順序**: 全テストが実装前
+5. **ライブラリアーキテクチャ**: 独立libモジュール（map-renderer、search-engine、route-calculator）
+6. **依存関係**: 型 → ライブラリ → コンポーネント → APIルート → 統合
 
-## Validation Checklist ✅
-- [x] All contracts have corresponding tests (T007-T011 → T035-T039)
-- [x] All entities have model tasks (Classroom, FloorMap, etc. → T017-T022)
-- [x] All tests come before implementation (T007-T016 before T017+)
-- [x] Parallel tasks truly independent (different files, no shared state)
-- [x] Each task specifies exact file path
-- [x] No [P] task modifies same file as another [P] task
-- [x] Quickstart scenarios covered in integration tests
-- [x] Constitutional requirements respected (TDD, libraries, simplicity)
+## 検証チェックリスト ✅
+- [x] 全契約に対応するテストあり（T007-T011 → T035-T039）
+- [x] 全エンティティにモデルタスクあり（Classroom、FloorMap等 → T017-T022）
+- [x] 全テストが実装前（T007-T016がT017+より前）
+- [x] 並列タスクは真に独立（異なるファイル、共有状態なし）
+- [x] 各タスクで正確なファイルパス指定
+- [x] [P]タスクが他の[P]タスクと同じファイルを変更しない
+- [x] クイックスタートシナリオが統合テストでカバーされる
+- [x] 憲法要件遵守（TDD、ライブラリ、簡潔性）
