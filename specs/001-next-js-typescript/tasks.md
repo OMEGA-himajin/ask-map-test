@@ -72,11 +72,11 @@
  [x] T029 [P] PathFinder A*アルゴリズム `src/lib/route-calculator/path-finder.ts` 内
 
 ## フェーズ 3.5: React コンポーネント
-- [ ] T030 [P] FloorMapCanvas コンポーネント `src/components/FloorMapCanvas.tsx` 内
-- [ ] T031 [P] FloorSelector コンポーネント `src/components/FloorSelector.tsx` 内
-- [ ] T032 [P] SearchBox コンポーネント `src/components/SearchBox.tsx` 内
-- [ ] T033 [P] NavigationControls コンポーネント `src/components/NavigationControls.tsx` 内
-- [ ] T034 メイン App コンポーネント統合 `src/pages/index.tsx` 内
+- [x] T030 [P] FloorMapCanvas コンポーネント `src/components/FloorMapCanvas.tsx` 内
+- [x] T031 [P] FloorSelector コンポーネント `src/components/FloorSelector.tsx` 内
+- [x] T032 [P] SearchBox コンポーネント `src/components/SearchBox.tsx` 内
+- [x] T033 [P] NavigationControls コンポーネント `src/components/NavigationControls.tsx` 内
+- [x] T034 メイン App コンポーネント統合 `src/pages/index.tsx` 内
 
 ## フェーズ 3.6: API ルート（順次実行 - 共有Next.jsルーティング）
 - [ ] T035 GET /api/floors/[floor] エンドポイント `src/pages/api/floors/[floor].ts` 内
