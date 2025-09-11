@@ -41,11 +41,11 @@
 **重要: これらのテストは実装前に必ず書かれ、失敗する状態でなければならない**
 
 ### 契約テスト（APIエンドポイント）
-- [ ] T007 [P] GET /api/floors/{floor} の契約テスト `__tests__/contracts/test-floors-api.test.ts` 内
-- [ ] T008 [P] GET /api/classrooms/search の契約テスト `__tests__/contracts/test-classrooms-search.test.ts` 内
-- [ ] T009 [P] GET /api/classrooms/{id} の契約テスト `__tests__/contracts/test-classrooms-get.test.ts` 内
-- [ ] T010 [P] POST /api/routes/calculate の契約テスト `__tests__/contracts/test-routes-calculate.test.ts` 内
-- [ ] T011 [P] GET /api/events の契約テスト `__tests__/contracts/test-events-api.test.ts` 内
+ [x] T007 [P] GET /api/floors/{floor} の契約テスト `__tests__/contracts/test-floors-api.test.ts` 内
+ [x] T008 [P] GET /api/classrooms/search の契約テスト `__tests__/contracts/test-classrooms-search.test.ts` 内
+ [x] T009 [P] GET /api/classrooms/{id} の契約テスト `__tests__/contracts/test-classrooms-get.test.ts` 内
+ [x] T010 [P] POST /api/routes/calculate の契約テスト `__tests__/contracts/test-routes-calculate.test.ts` 内
+ [x] T011 [P] GET /api/events の契約テスト `__tests__/contracts/test-events-api.test.ts` 内
 
 ### 統合テスト（コアシナリオ）
 - [ ] T012 [P] フロアマップ表示の統合テスト `__tests__/integration/test-floor-display.test.ts` 内
