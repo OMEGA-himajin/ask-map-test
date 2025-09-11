@@ -9,14 +9,19 @@ interface Classroom {
   number?: string;      // 教室番号 "N103"
   name: string;         // 教室名 "機械加工実習室", "1年1組"
   floor: number;        // 階層 1, 2, 3, 4
-  coordinates: {
-    x: number;          // マップ座標X
-    y: number;          // マップ座標Y
+  bounds: {
+    topLeft: {          // 左上角座標（タイル座標系）
+      x: number;        // 列（col）
+      y: number;        // 行（row）
+    };
+    bottomRight: {      // 右下角座標（タイル座標系）
+      x: number;        // 列（col）
+      y: number;        // 行（row） 
+    };
   };
   entrance: {
-    x: number;          // 入口座標X
-    y: number;          // 入口座標Y
-    direction: 'north' | 'south' | 'east' | 'west'; // 入口方向
+    x: number;          // 入口タイル座標X（列）
+    y: number;          // 入口タイル座標Y（行）
   };
   accessible: boolean;  // アクセス可能フラグ
   searchTerms: string[]; // 検索用語配列（略称含む）
@@ -27,7 +32,9 @@ interface Classroom {
 - id: 必須、一意
 - name: 必須、最大50文字
 - floor: 1-4の範囲
-- coordinates: マップ境界内
+- bounds: topLeft < bottomRight (x, y両方)
+- entrance: FloorMap.tiles[entrance.y][entrance.x] === TileType.ENTRANCE (=2)
+- entrance: bounds境界上または隣接位置
 - searchTerms: 大文字小文字・全角半角正規化済み
 
 ### FloorMap (フロアマップ)
@@ -44,9 +51,11 @@ interface FloorMap {
       y: number;
     };
   };
-  boundaries: RoomBoundary[]; // 部屋境界定義
   navigationPoints: NavigationPoint[]; // 移動ポイント
 }
+
+// タイル配列の座標系: tiles[row][col] = tiles[y][x]
+// row = Y軸（上から下）, col = X軸（左から右）
 
 // タイルタイプ定義
 enum TileType {
@@ -57,21 +66,8 @@ enum TileType {
 }
 ```
 
-### RoomBoundary (部屋境界)
-```typescript
-interface RoomBoundary {
-  classroomId: string;  // 対応教室ID
-  corners: Array<{      // 境界角座標
-    x: number;
-    y: number;
-  }>;
-  label?: {             // ラベル表示位置
-    x: number;
-    y: number;
-    text: string;
-  };
-}
-```
+### ※ RoomBoundary (削除)
+`Classroom`に`bounds`プロパティが追加されたため、独立したRoomBoundaryエンティティは不要になりました。
 
 ### NavigationPoint (ナビゲーションポイント)
 ```typescript
@@ -170,4 +166,4 @@ RouteSegment * ----1 NavigationPoint (optional)
 
 **ルート計算用**:
 - NavigationPoint.floors: 階層間移動検索
-- Classroom.coordinates: 空間インデックス（将来的）
+- Classroom.entrance: 入口座標による空間インデックス
